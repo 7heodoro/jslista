@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <h2>Usuarios Cadastados</h2>
+
+    <ul id="lista-tela"></ul><br>
+    <a href="cadastro.html">voltar para o cadastro</a>
+
+
+    <script>
+        function carregarDados() {
+            const ul = document.getElementById('lista-tela');
+
+            //ler os dados convertendo para array
+            let lista = JSON.parse(localStorage.getItem('bancoUsuarios')) || [];
+
+            ul.innerHTML = '';   //limpar a tela
+
+
+            lista.forEach(function(usuario, index){
+                ul.innerHTML += ` 
+                <li>
+                    <strong>${usuario.nome}</strong> - ${usuario.email}
+                    <button onclick="deletar(${index})" style="color: red; margin-left: 10px;">EXCLUIR</button>
+                    <button onclick="editar(${index})" style="color: black;">EDITAR</button>
+                </li>
+                    `;
+                    
+            });
+        }
+
+        // função deletar
+        function deletar(index){
+            if(confirm("Tem certeza que deseja apagar?")){
+                let lista = JSON.parse(localStorage.getItem('bancoUsuarios'));
+
+                // O splice arranca um item da lista baseado na posição (index)
+                lista.splice(index, 1);
+
+                // salvar lista e recarregar a tela
+                localStorage.setItem('bancoUsuarios', JSON.stringify(lista));
+                carregarDados();
+            }
+
+        }
+
+        // função editar
+        function editar(index){
+            let lista = JSON.parse(localStorage.getItem('bancoUsuarios'));
+
+        }
+
+        carregarDados();
+    </script>
+</body>
+</html>

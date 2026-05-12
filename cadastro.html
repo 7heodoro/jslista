@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <h2>Cadastrar Novo Usuario</h2>
+
+    <input type="   " id="nome" placeholder="Digite o Nome">
+    <input type="email" id="email" placeholder="Digite o Email">
+    <button id="btn-salvar">Gravar Dados</button>
+
+
+    <br><br>
+    <a href="lista.html">Ir Para a lista de usuários -></a>
+
+
+    <script>
+        const btnSalvar = document.getElementById('btn-salvar');
+
+        btnSalvar.addEventListener('click', function(){
+            const inputNome = document.getElementById('nome').value;
+            const inputEmail = document.getElementById('email').value;
+
+
+            // Criando o elemento em JavaScript
+            const novoUsuario = {nome: inputNome, email: inputEmail };
+
+            // Ler o que já existe no armazem ou cria lista vazia
+            let lista = JSON.parse(localStorage.getItem('bancoUsuarios')) || [];
+
+            // Add novo usuario na lista
+            lista.push(novoUsuario);
+
+
+            // transforma texto em json
+            localStorage.setItem('bancoUsuarios', JSON.stringify(lista));
+
+            alert("Usuario Salvo Com Sucesso!!")
+
+            // Limpas os campos p/ novo cadastro
+            document.getElementById('nome').value = '';
+            document.getElementById('email').value = '';
+        });
+
+    </script>
+</body>
+</html>
